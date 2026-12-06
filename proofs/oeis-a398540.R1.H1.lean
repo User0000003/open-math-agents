@@ -1,11 +1,13 @@
 import OMAReductions.R_oeis_a398540_R1
 import Mathlib
 
-/-!
-# oeis-a398540.R1.H1
+/-! # oeis-a398540.R1.H1
 
-The reduction file itself proves this hypothesis as `normalization_proved`.
+Step `H1` of the reduction `OMA.R_oeis_a398540_R1` is discharged by that
+reduction's auxiliary lemma `normalization_proved`.
 -/
 
-theorem OMA.solution : OMA.R_oeis_a398540_R1.H1 :=
-  OMA.R_oeis_a398540_R1.normalization_proved
+open OMA.R_oeis_a398540_R1
+
+theorem OMA.solution : OMA.R_oeis_a398540_R1.H1 := by
+  exact normalization_proved
