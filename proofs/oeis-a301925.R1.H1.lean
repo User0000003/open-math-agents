@@ -1,6 +1,13 @@
 import OMAReductions.R_oeis_a301925_R1
+import Mathlib
 
-/-! `H1` is proved inside the reduction file itself, as `compositeInterior`. -/
+/-! # oeis-a301925.R1.H1
 
-theorem OMA.solution : OMA.R_oeis_a301925_R1.H1 :=
-  OMA.R_oeis_a301925_R1.compositeInterior
+Step `H1` of the reduction `OMA.R_oeis_a301925_R1` is discharged by that
+reduction's auxiliary lemma `compositeInterior`.
+-/
+
+open OMA.R_oeis_a301925_R1
+
+theorem OMA.solution : OMA.R_oeis_a301925_R1.H1 := by
+  exact compositeInterior
