@@ -1,11 +1,14 @@
 import OMAStatements.S_mo_272981
+import Mathlib
+
+/-!
+Exponentiating a diagonal matrix scales rows: exp of diagonal r * diagonal a has diagonal entries (exp a_i) ^ r_i.
+-/
 
 theorem OMA.solution : type_of% @OMA.S_mo_272981.main := by
   intro n r a
-  rw [Matrix.diagonal_mul_diagonal, Matrix.exp_diagonal]
+  rw [Matrix.diagonal_mul_diagonal, Matrix.exp_diagonal, Pi.exp_def]
   congr 1
   funext i
-  rw [Pi.coe_exp, ← Real.exp_eq_exp_ℝ]
-  show _ = Real.exp (a i) ^ r i
-  rw [Real.rpow_def_of_pos (Real.exp_pos _), Real.log_exp,
-    mul_comm (a i)]
+  rw [← Real.exp_eq_exp_ℝ, mul_comm, Real.exp_mul]
+  exact rfl
